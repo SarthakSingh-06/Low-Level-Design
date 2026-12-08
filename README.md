@@ -15,7 +15,7 @@ Things you should decide first are:
 - A show has many seats.
 - A user can make multiple bookings.
 
-Another example: Building a house. First, you prepare a blueprint, then you lay the foundation.
+**Another example:** Building a house. First, you prepare a blueprint, then you lay the foundation.
 
 ## Why do we need LLD?
 
