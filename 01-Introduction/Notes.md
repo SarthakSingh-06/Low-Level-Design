@@ -1,4 +1,4 @@
-# What is low level design (LLD)?
+# What is Low Level Design (LLD)?
 
 It is the planning before you write code. It is the code before you write code.
 
