@@ -27,14 +27,14 @@ We require LLD because of the following features which a good LLD implementation
 4. **Testable**
 5. **Reusable**
 
-## High-level design (HLD) v/s Low-Level Design (LLD).
+## High-Level Design (HLD) v/s Low-Level Design (LLD).
 
 - **HLD** - The big picture of the whole system
 - **LLD** - The small details of one part of that system.
 
-You can think of HLD as a city map, which shows which buildings exist and which roads connect them, and LLD as the blueprint of those buildings.
+**You can think of HLD as a city map, which shows which buildings exist and which roads connect them, and LLD as the blueprint of those buildings.**
 
-# HLD and LLD comparison
+# HLD and LLD Comparison
 
 | Aspect | HLD (High-Level Design) | LLD (Low-Level Design) |
 | --- | --- | --- |
@@ -45,14 +45,3 @@ You can think of HLD as a city map, which shows which buildings exist and which 
 | Do you write code? | No. You draw a diagram and explain. | Yes, you write classes in some programming language. |
 | Who usually does it? | Senior engineers and architects | Every developer |
 | Example words | Sharding, replication, CDN, Kafka, microservices | SOLID, strategy pattern, singleton, interface |
-
----
-
-# HLD & LLD view for a movie ticket booking application
-
-- **The HLD View:**
-  1. **User service:** Login, Profile detail
-  2. **Movie service:** Available movies, Theaters, Timings
-  3. **Booking service:** Picking seats, holding seats, confirm or cancel seats
-  4. **Payment service:** Talks to payment gateway or bank.
-  5. **Notification service:** Sends emails, SMS, and WhatsApp tickets.
