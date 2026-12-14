@@ -45,3 +45,14 @@ You can think of HLD as a city map, which shows which buildings exist and which 
 | Do you write code? | No. You draw a diagram and explain. | Yes, you write classes in some programming language. |
 | Who usually does it? | Senior engineers and architects | Every developer |
 | Example words | Sharding, replication, CDN, Kafka, microservices | SOLID, strategy pattern, singleton, interface |
+
+---
+
+# HLD & LLD view for a movie ticket booking application
+
+- **The HLD View:**
+  1. **User service:** Login, Profile detail
+  2. **Movie service:** Available movies, Theaters, Timings
+  3. **Booking service:** Picking seats, holding seats, confirm or cancel seats
+  4. **Payment service:** Talks to payment gateway or bank.
+  5. **Notification service:** Sends emails, SMS, and WhatsApp tickets.
