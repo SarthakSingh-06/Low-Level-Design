@@ -90,3 +90,9 @@ house = null;
 
 console.log("House demolished. Its rooms are gone with it.");
 ```
+
+#### Expected Output
+```text
+House at Lucknow has: Kitchen Bedroom Hall 
+House demolished. Its rooms are gone with it
+```

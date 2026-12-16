@@ -90,3 +90,9 @@ sarthak.printTeachers();
 krish.printTeachers();
 ```
 
+#### Expected Output
+```text
+RCB players: Rohit Virat 
+RCB is disbanded
+India players: Rohit Virat
+```

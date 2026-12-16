@@ -105,3 +105,11 @@ piyush.printStudents();
 sarthak.printTeachers();
 krish.printTeachers();
 ```
+
+#### Expected Output
+```text
+Hitesh Choudhary teaches: Sarthak, Krish, 
+Piyush Garg teaches: Sarthak, Krish, 
+Sarthak learns from: Hitesh Choudhary, Piyush Garg, 
+Krish learns from: Hitesh Choudhary, Piyush Garg
+```
