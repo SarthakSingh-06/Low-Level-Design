@@ -39,11 +39,12 @@ The arrows between boxes are the whole point, they say *who depends on whom*:
 
 ### Numbers on lines (Multiplicity)
 
-| Mark | Meaning |
-| :--- | :--- |
-| `1` | exactly one |
-| `0..1` | zero or one |
-| `*` or `0..*` | zero or many |
-| `1..*` | one or many |
+| Mark | Meaning | Example |
+| :--- | :--- | :--- |
+| `1` | exactly one | A `Member` has exactly one `LibraryCard` |
+| `0..1` | zero or one | A `Person` has 0 or 1 `Passport` |
+| `*` or `0..*` | zero or many | A `Customer` has zero or many `Order`s |
+| `1..*` | one or many | A `House` has 1 or more `Room`s |
+| `0..3` | a fixed ramge | A `Member` can borrow 0 to 3 `Book`s |
 
 **Example:** `Show 1 ◆─── * Seat` means **one show has many seats.**
