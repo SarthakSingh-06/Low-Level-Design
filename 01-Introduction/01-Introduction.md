@@ -21,11 +21,11 @@ Things you should decide first are:
 
 We require LLD because of the following features which a good LLD implementation must have to make your code:
 
-1. **Readability:** New developers can easily understand the code.
-2. **Extensible:** Add new features without breaking the old ones.
-3. **Maintainable**
-4. **Testable**
-5. **Reusable**
+1. **`Readability:`** New developers can easily understand the code.
+2. **`Extensible:`** Add new features without breaking the old ones.
+3. **`Maintainable:`** Fixing a bug in one place doesn't create 5 new bugs elsewhere
+4. **`Testable:`** You can test each piece on its own
+5. **`Reusable:`** You can use the same piece again in another place
 
 ## High-Level Design (HLD) v/s Low-Level Design (LLD).
 
@@ -38,10 +38,10 @@ We require LLD because of the following features which a good LLD implementation
 
 | Aspect | HLD (High-Level Design) | LLD (Low-Level Design) |
 | --- | --- | --- |
-| Question it answers | Actually what are the big parts and how do they talk? | How is the code inside one part written? |
-| Talks about | Servers, databases, caches, load balancers, APIs between services | Classes, interfaces, methods, objects, design patterns |
-| Focus | Scale, speed, availability (millions of users) | Clean code, easy to change and extend |
-| Output | Architecture, diagram (boxes, and an arrow) | Class diagram + actual code |
-| Do you write code? | No. You draw a diagram and explain. | Yes, you write classes in some programming language. |
-| Who usually does it? | Senior engineers and architects | Every developer |
-| Example words | Sharding, replication, CDN, Kafka, microservices | SOLID, strategy pattern, singleton, interface |
+| `Question it answers` | Actually what are the big parts and how do they talk? | How is the code inside one part written? |
+| `Talks about` | Servers, databases, caches, load balancers, APIs between services | Classes, interfaces, methods, objects, design patterns |
+| `Focus` | Scale, speed, availability (millions of users) | Clean code, easy to change and extend |
+| `Output` | Architecture, diagram (boxes, and an arrow) | Class diagram + actual code |
+| `Do you write code?` | No. You draw a diagram and explain. | Yes, you write classes in some programming language. |
+| `Who usually does it?` | Senior engineers and architects | Every developer |
+| `Example words` | Sharding, replication, CDN, Kafka, microservices | SOLID, strategy pattern, singleton, interface |

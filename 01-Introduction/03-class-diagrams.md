@@ -25,14 +25,14 @@ Visibility markers: `+` **public**, `-` **private**, `#` **protected**.
 
 The arrows between boxes are the whole point, they say *who depends on whom*:
 
-| Arrow | Name | Meaning | Example |
-| :--- | :--- | :--- | :--- |
-| `───▷` (solid line, hollow triangle) | **Inheritance ("is-a")** | Child class extends parent | `SavingsAccount` **extends** `Account`<br/>`Car` is a `Vehicle` |
-| `┄┄▷` (dashed line, hollow triangle) | **Realization (implements an interface)** | Class implements an interface |  `Account` realizes `Statement`<br/>`UpiPayment` implements `PaymentMethod` |
-| `───◆` (filled diamond) | **Composition ("has-a", strong)** | Parts die with the whole | Destroy the `Account` and its `TransactionLog` dies with it<br/>`Show` has `Seat`s (seats are created inside `Show`) |
-| `───◇` (hollow diamond) | **Aggregation ("has-a", weak)** | Parts can live without the whole | `Team` has `Player`s |
-| `───>` (solid line, arrow) | **Association ("uses / knows")** | One class holds a reference to another | `Booking` knows its `User` |
-| `┄┄>` (dashed line, arrow) | **Dependency ("uses for a moment")** | Used only inside a method | `PaymentService` uses `PaymentMethod` in `checkout()` |
+| Strength | Arrow | Name | Meaning | Example |
+| :--- | :--- | :--- | :--- | :--- |
+| ♦️♦️♦️♦️♦️♦️<br/>***Strongest*** | `───▷` (solid line, hollow triangle) | **Inheritance ("is-a")** | Child class extends parent | `SavingsAccount` **extends** `Account`<br/>`Car` is a `Vehicle` |
+| ♦️♦️♦️♦️♦️ | `┄┄▷` (dashed line, hollow triangle) | **Realization (implements an interface)** | Class implements an interface | `Account` realizes `Statement`<br/>`UpiPayment` implements `PaymentMethod` |
+| ♦️♦️♦️♦️ | `───◆` (filled diamond) | **Composition ("owns" or "has-a", strong)** | Parts die with the whole | Destroy the `Account` and its `TransactionLog` dies with it<br/>`Show` has `Seat`s (seats are created inside `Show`) |
+| ♦️♦️♦️ | `───◇` (hollow diamond) | **Aggregation ("has-a", weak)** | Parts can live without the whole | `Team` has `Player`s |
+| ♦️♦️ | `───>` (solid line, arrow) | **Association ("uses / knows")** | One class holds a reference to another | `Booking` knows its `User` |
+| ♦️<br/>***Weakest*** | `┄┄>` (dashed line, arrow) | **Dependency ("uses for a moment")** | Used only inside a method | `PaymentService` uses `PaymentMethod` in `checkout()` |
 
  
 > *`Rule of Thumb:` Prefer the **weakest** relationship that does the job. Composition over Inheritance, Dependency over Composition. <br />`Looser coupling = Easier change`.*
