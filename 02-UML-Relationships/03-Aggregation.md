@@ -1,4 +1,4 @@
-# Aggregation ("has-a")
+# Aggregation ("has-a", weak)
 
 The whole has parts, but the parts can live without the whole. The parts are made outside and can be shared or moved to another whole.
 
@@ -10,8 +10,8 @@ The whole has parts, but the parts can live without the whole. The parts are mad
 └──────┘               └────────┘
 ```
 
-1. Hollow diamond is on the whole (team) side.
-2. One team has many players (but does not own their life).
+1. Hollow diamond is on the whole (`Team`) side.
+2. One `Team` has many `Players` (but does not own their life).
 
 ### TypeScript Implementation
 
