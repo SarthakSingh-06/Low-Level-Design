@@ -32,7 +32,7 @@ class Player {
 export { Player };
 ```
 
-#### Student Class (Student.ts)
+#### Team Class (Team.ts)
 ```typescript
 import { Player } from "./Player";
 
@@ -69,25 +69,27 @@ export { Team };
 
 #### Main Script (main.ts)
 ```typescript
-import { Student } from "./Student";
-import { Teacher } from "./Teacher";
+import { Player } from "./Player";
+import { Team } from "./Team";
 
-const hitesh = new Teacher("Hitesh Choudhary");
-const piyush = new Teacher("Piyush Garg");
+const virat = new Player("Virat");
+const rohit = new Player("Rohit");
 
-const sarthak = new Student("Sarthak");
-const krish = new Student("Krish");
+let rcb: Team | null = new Team("RCB");
 
-hitesh.addStudent(sarthak);
-hitesh.addStudent(krish);
-piyush.addStudent(sarthak);
-piyush.addStudent(krish);
+rcb.addPlayer(rohit);
+rcb.addPlayer(virat);
 
-hitesh.printStudents();
-piyush.printStudents();
+rcb.printPlayers();
 
-sarthak.printTeachers();
-krish.printTeachers();
+rcb.disband();
+rcb = null;
+
+const india = new Team("India");
+india.addPlayer(rohit);
+india.addPlayer(virat);
+
+india.printPlayers();
 ```
 
 #### Expected Output
