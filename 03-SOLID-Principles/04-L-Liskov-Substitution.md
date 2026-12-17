@@ -87,8 +87,8 @@ for (const bird of birds) {
 ```text
 Sparrow is flying
 error: Penguins can't fly!
-    at fly (E:\Low-Level-Design\Code-Implementation\SOLID-Principles\Liskov-Substitution\Bad-Practice\Penguin.ts:10:19)
-    at E:\Low-Level-Design\Code-Implementation\SOLID-Principles\Liskov-Substitution\Bad-Practice\index.ts:9:10
+    at fly (Penguin.ts:10:19)
+    at index.ts:9:10
 ```
 
 > A penguin is a bird in real life, so `Penguin extends Bird` looked right. But `Bird` promised "every bird can fly", and `Penguin` broke that promise. Code written for `Bird` crashes when it gets a `Penguin`.
