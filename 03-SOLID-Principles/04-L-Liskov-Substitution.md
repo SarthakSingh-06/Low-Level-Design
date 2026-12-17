@@ -6,6 +6,26 @@ A subclass must be usable `ANYWHERE` its parent is, without surprising the calle
 
 ## Bad Practice
 
+```text
+            ┌─────────────────────────┐
+            │          Bird           │
+            ├─────────────────────────┤
+            │ # name: string          │
+            ├─────────────────────────┤
+            │ + fly(): void           │
+            └────────────-────────────┘
+                         △
+                         │ (extends)
+          ┌──────────────┴──────────────┐
+          │                             │
+┌──────────────────┐          ┌───────────────────────────┐
+│     Sparrow      │          │          Penguin          │
+├──────────────────┤          ├───────────────────────────┤
+└──────────────────┘          │ + fly(): void             │
+                              │   // throws Error!        │
+                              └───────────────────────────┘
+```
+
 ### Bird Class (Bird.ts)
 ```typescript
 export class Bird {
@@ -76,6 +96,33 @@ error: Penguins can't fly!
 > Fix the promise, not the penguin. `Bird` should only promise what every bird can do. Flying goes into a separate `FlyingBird`.
 
 ## Good Practice
+
+```text
+            ┌─────────────────────────┐
+            │      <<abstract>>       │
+            │          Bird           │
+            ├─────────────────────────┤
+            │ # name: string          │
+            ├─────────────────────────┤
+            │ + eat(): void           │
+            └────────────┬────────────┘
+                         △
+                         │ (extends)
+          ┌──────────────┴──────────────┐
+          │                             │
+┌───────────────────┐         ┌───────────────────┐
+│   <<abstract>>    │         │      Penguin      │
+│    FlyingBird     │         ├───────────────────┤
+├───────────────────┤         │ + swim(): void    │
+│ + fly(): void     │         └───────────────────┘
+└─────────┬─────────┘
+          △
+          │ (extends)
+┌───────────────────┐
+│      Sparrow      │
+├───────────────────┤
+└───────────────────┘
+```
 
 ### Bird Class (Bird.ts)
 ```typescript

@@ -6,6 +6,15 @@ Add new features by adding code, not by editing old code.
 
 ## Bad Practice
 
+```text
+┌───────────────────────────────────────────────────┐
+│                NotificationService                │
+├───────────────────────────────────────────────────┤
+│ + send(channel: string, message: string): void    │
+│   // grows with every new if-else branch          │
+└───────────────────────────────────────────────────┘
+```
+
 ### NotificationService Class (NotificationService.ts)
 ```typescript
 export class NotificationService {
@@ -48,6 +57,24 @@ Unknown channel: PUSH
 > To add **"PUSH"** we must open `NotificationService` and edit it. Every edit can break Email, SMS or WhatsApp, which were already working. And the `if-else` keeps growing forever.
 
 ## Good Practice
+
+```text
+┌───────────────────────────────────────┐        ┌─────────────────────────────┐
+│          NotificationService          │  uses  │        <<interface>>        │
+├───────────────────────────────────────┤- - - ->│     NotificationChannel     │
+│ + broadcast(channels[], msg): void    │        ├─────────────────────────────┤
+└───────────────────────────────────────┘        │ + send(msg: string): void   │
+                                                 └──────────────-──────────────┘
+                                                                △
+                                                                ┆ (implements)
+         ┌┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┬┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┬┄┄┄┄┄┄┄┄┄┄┴┄┄┄┄┄┄┄┄┄┄┐
+         ┆                     ┆                     ┆                     ┆
+┌─────────────────┐   ┌─────────────────┐   ┌─────────────────┐   ┌─────────────────┐
+│  EmailChannel   │   │   SmsChannel    │   │ WhatsAppChannel │   │   PushChannel   │
+├─────────────────┤   ├─────────────────┤   ├─────────────────┤   ├─────────────────┤
+│ + send(msg)     │   │ + send(msg)     │   │ + send(msg)     │   │ + send(msg)     │
+└─────────────────┘   └─────────────────┘   └─────────────────┘   └─────────────────┘
+```
 
 ### NotificationChannel Interface (NotificationChannel.ts)
 ```typescript
