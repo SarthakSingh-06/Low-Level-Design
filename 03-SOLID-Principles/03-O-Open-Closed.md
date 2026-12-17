@@ -1,4 +1,4 @@
-# Open / Close
+# Open / Closed
 
 Add new features by adding code, not by editing old code.
 
